@@ -1,41 +1,41 @@
 import React, {useMemo, useState} from 'react';
 import {Mic, MicOff} from 'lucide-react';
-import {HARRY_POTTER_VARIATIONS, WizardingFilter} from './data/variations';
+import {AVENGERS_VARIATIONS, AvengersFilter} from './data/variations';
 import {CardStage} from './components/MorphingVoiceCard';
 import {GalleryTile} from './components/GalleryTile';
 import {FocusLightbox} from './components/FocusLightbox';
 import {useVoiceRecognition} from './hooks/useVoiceRecognition';
 
-const FILTER_OPTIONS: Array<{id: WizardingFilter; label: string}> = [
+const FILTER_OPTIONS: Array<{id: AvengersFilter; label: string}> = [
   {id: 'all', label: 'All'},
-  {id: 'landmarks', label: 'Landmarks'},
-  {id: 'artifacts', label: 'Artifacts'},
-  {id: 'spells', label: 'Spells'},
+  {id: 'tech', label: 'Tech'},
+  {id: 'heroes', label: 'Heroes'},
+  {id: 'cosmic', label: 'Cosmic'},
 ];
 
 const INITIAL_STAGES: Record<string, CardStage> = {
-  'hogwarts-clock-tower': 'listening',
-  'golden-snitch': 'listening',
-  'astronomy-tower': 'voice',
-  'time-turner': 'listening',
-  'marauders-parchment': 'voice',
-  'expecto-patronum': 'listening',
+  'iron-man-arc': 'listening',
+  'captain-shield': 'listening',
+  'thor-mjolnir': 'voice',
+  'doctor-strange': 'listening',
+  'black-panther-wakanda': 'voice',
+  'infinity-stones': 'listening',
 };
 
 export default function App() {
   const voice = useVoiceRecognition();
-  const [filter, setFilter] = useState<WizardingFilter>('all');
+  const [filter, setFilter] = useState<AvengersFilter>('all');
   const [stages, setStages] = useState<Record<string, CardStage>>(INITIAL_STAGES);
-  const [voiceOwnerId, setVoiceOwnerId] = useState<string>(HARRY_POTTER_VARIATIONS[0].id);
+  const [voiceOwnerId, setVoiceOwnerId] = useState<string>(AVENGERS_VARIATIONS[0].id);
   const [focusedId, setFocusedId] = useState<string | null>(null);
 
   const visibleVariations = useMemo(() => {
-    if (filter === 'all') return HARRY_POTTER_VARIATIONS;
-    return HARRY_POTTER_VARIATIONS.filter((v) => v.filterGroup === filter);
+    if (filter === 'all') return AVENGERS_VARIATIONS;
+    return AVENGERS_VARIATIONS.filter((v) => v.filterGroup === filter);
   }, [filter]);
 
   const focusedVariation = useMemo(
-    () => HARRY_POTTER_VARIATIONS.find((v) => v.id === focusedId) ?? null,
+    () => AVENGERS_VARIATIONS.find((v) => v.id === focusedId) ?? null,
     [focusedId],
   );
 
@@ -51,7 +51,7 @@ export default function App() {
     }
     setStages((prev) => {
       const next: Record<string, CardStage> = {...prev};
-      for (const item of HARRY_POTTER_VARIATIONS) {
+      for (const item of AVENGERS_VARIATIONS) {
         next[item.id] = nextStage;
       }
       return next;
@@ -64,7 +64,7 @@ export default function App() {
       return;
     }
 
-    const activeId = focusedId ?? visibleVariations[0]?.id ?? HARRY_POTTER_VARIATIONS[0].id;
+    const activeId = focusedId ?? visibleVariations[0]?.id ?? AVENGERS_VARIATIONS[0].id;
     setVoiceOwnerId(activeId);
 
     setStages((prev) => {
@@ -84,7 +84,7 @@ export default function App() {
 
   const handleStepFocus = (direction: -1 | 1) => {
     if (!focusedId) return;
-    const pool = visibleVariations.length > 0 ? visibleVariations : HARRY_POTTER_VARIATIONS;
+    const pool = visibleVariations.length > 0 ? visibleVariations : AVENGERS_VARIATIONS;
     const idx = pool.findIndex((item) => item.id === focusedId);
     if (idx === -1) {
       setFocusedId(pool[0].id);
@@ -102,16 +102,16 @@ export default function App() {
   }, [visibleVariations, stages]);
 
   return (
-    <div className="min-h-screen w-full bg-[#070708] text-[#f0ece3] flex flex-col">
+    <div className="min-h-screen w-full bg-[#07080b] text-[#eef2f7] flex flex-col">
       {/* 3-Zone Top Bar */}
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-[#070708]/88 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-[#07080b]/88 backdrop-blur-md">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-8">
-          <div className="font-display text-[16px] font-medium tracking-[0.02em] text-[#f5efe2] whitespace-nowrap shrink-0">
-            Wizarding Voice Gallery
+          <div className="font-display text-[18px] font-medium tracking-[0.03em] text-[#f3f6fa] whitespace-nowrap shrink-0">
+            Avengers Voice Gallery
           </div>
 
           <nav
-            aria-label="Filter variations by collection"
+            aria-label="Filter variations by category"
             className="hidden md:flex items-center gap-7 text-[13.5px]"
           >
             {FILTER_OPTIONS.map((opt) => {
@@ -123,14 +123,14 @@ export default function App() {
                   onClick={() => setFilter(opt.id)}
                   aria-current={active ? 'page' : undefined}
                   className={`relative py-1 cursor-pointer transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline ${
-                    active ? 'text-[#f7f2e7] font-medium' : 'text-[#878075] hover:text-[#d5cdc0]'
+                    active ? 'text-[#f8fafc] font-medium' : 'text-[#808a9b] hover:text-[#cbd5e1]'
                   }`}
                 >
                   {opt.label}
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 right-0 -bottom-[22px] h-[1.5px] bg-[#d8b468]"
+                      className="absolute left-0 right-0 -bottom-[22px] h-[1.5px] bg-[#38bdf8]"
                     />
                   )}
                 </button>
@@ -141,10 +141,10 @@ export default function App() {
           <button
             type="button"
             onClick={handleToggleLiveMic}
-            className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 ${
+            className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 ${
               isLiveMicActive
-                ? 'bg-[#3d2914] text-[#fef3c7] border border-amber-400/45 hover:bg-[#4e3419]'
-                : 'bg-[#efe8d8] text-[#120f0b] hover:bg-[#faf5ea]'
+                ? 'bg-[#12364d] text-[#e0f2fe] border border-sky-400/45 hover:bg-[#16425e]'
+                : 'bg-[#eef2f7] text-[#090b10] hover:bg-white'
             }`}
           >
             {isLiveMicActive ? (
@@ -163,7 +163,7 @@ export default function App() {
 
         {/* Compact horizontal filter row for mobile viewports */}
         <nav
-          aria-label="Filter variations by collection"
+          aria-label="Filter variations by category"
           className="flex md:hidden items-center gap-5 px-5 pb-3 overflow-x-auto text-[13px]"
         >
           {FILTER_OPTIONS.map((opt) => {
@@ -174,7 +174,7 @@ export default function App() {
                 type="button"
                 onClick={() => setFilter(opt.id)}
                 className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                  active ? 'text-[#f7f2e7] font-medium' : 'text-[#878075]'
+                  active ? 'text-[#f8fafc] font-medium' : 'text-[#808a9b]'
                 }`}
               >
                 {opt.label}
@@ -189,29 +189,29 @@ export default function App() {
         {/* Editorial Header Row */}
         <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div className="max-w-[660px]">
-            <h1 className="font-display text-[28px] sm:text-[34px] font-medium tracking-[0.01em] text-[#f5efe2] leading-[1.15] text-balance">
-              Harry Potter Voice Studies
+            <h1 className="font-display text-[32px] sm:text-[38px] font-medium tracking-[0.02em] text-[#f3f6fa] leading-[1.12] text-balance">
+              Avengers Voice Studies
             </h1>
-            <p className="text-[14.5px] sm:text-[15px] text-[#928b7f] mt-2 leading-relaxed">
-              Six bespoke Harry Potter voice components featuring the Hogwarts Clock Tower, Golden
-              Snitch, Astronomy Orrery, Time-Turner, Marauder&apos;s Map, and Patronus aura.
+            <p className="text-[14.5px] sm:text-[15px] text-[#8a94a6] mt-2 leading-relaxed">
+              Six distinct Avengers voice components featuring the Arc Reactor, Vibranium Shield,
+              Mjolnir &amp; Bifrost, Eldritch Mandala, Wakanda Lab, and the Six Infinity Stones.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5 text-[13px] shrink-0">
-            <span className="text-[#6f685e]">Sync all</span>
+            <span className="text-[#697283]">Sync all</span>
             <button
               type="button"
               onClick={() => handleSyncAllStages('idle')}
               className={`cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:underline ${
                 allSameStage === 'idle'
-                  ? 'text-[#f5efe2] font-medium'
-                  : 'text-[#847d72] hover:text-[#d5cdc0]'
+                  ? 'text-[#f3f6fa] font-medium'
+                  : 'text-[#7f899b] hover:text-[#cbd5e1]'
               }`}
             >
               Ask
             </button>
-            <span aria-hidden="true" className="text-[#3a3630]">
+            <span aria-hidden="true" className="text-[#333a47]">
               /
             </span>
             <button
@@ -219,13 +219,13 @@ export default function App() {
               onClick={() => handleSyncAllStages('listening')}
               className={`cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:underline ${
                 allSameStage === 'listening'
-                  ? 'text-[#f5efe2] font-medium'
-                  : 'text-[#847d72] hover:text-[#d5cdc0]'
+                  ? 'text-[#f3f6fa] font-medium'
+                  : 'text-[#7f899b] hover:text-[#cbd5e1]'
               }`}
             >
               Listen
             </button>
-            <span aria-hidden="true" className="text-[#3a3630]">
+            <span aria-hidden="true" className="text-[#333a47]">
               /
             </span>
             <button
@@ -233,8 +233,8 @@ export default function App() {
               onClick={() => handleSyncAllStages('voice')}
               className={`cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:underline ${
                 allSameStage === 'voice'
-                  ? 'text-[#f5efe2] font-medium'
-                  : 'text-[#847d72] hover:text-[#d5cdc0]'
+                  ? 'text-[#f3f6fa] font-medium'
+                  : 'text-[#7f899b] hover:text-[#cbd5e1]'
               }`}
             >
               Voice
@@ -242,9 +242,9 @@ export default function App() {
           </div>
         </section>
 
-        {/* Responsive 2-Column Wizarding Gallery Grid */}
+        {/* Responsive 2-Column Avengers Gallery Grid */}
         <section
-          aria-label="Harry Potter voice component variations"
+          aria-label="Avengers voice component variations"
           className="grid grid-cols-1 lg:grid-cols-2 gap-6"
         >
           {visibleVariations.map((variation) => (
@@ -280,7 +280,7 @@ export default function App() {
         onClose={() => setFocusedId(null)}
         onPrev={() => handleStepFocus(-1)}
         onNext={() => handleStepFocus(1)}
-        totalCount={HARRY_POTTER_VARIATIONS.length}
+        totalCount={AVENGERS_VARIATIONS.length}
       />
     </div>
   );

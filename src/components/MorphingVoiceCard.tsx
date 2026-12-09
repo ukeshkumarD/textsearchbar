@@ -1,16 +1,22 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {AnimatePresence, motion} from 'motion/react';
-import {HoverState, MagicParticleWave} from './MagicParticleWave';
+import {AvengersParticleWave, HoverState} from './AvengersParticleWave';
 import {
+  ArcReactorEmblem,
   ChevronDownIcon,
   CloseIcon,
+  InfinityCrestEmblem,
   ListeningMicIcon,
+  MjolnirEmblem,
+  PantherCrestEmblem,
   PlusIcon,
+  SanctumSealEmblem,
+  ShieldStarEmblem,
   TopMicIcon,
   WaveformIcon,
 } from './Icons';
 import {VoiceRecognitionController} from '../hooks/useVoiceRecognition';
-import {ComponentLayout, VariationConfig} from '../data/variations';
+import {AvengersEffect, ComponentLayout, VariationConfig} from '../data/variations';
 
 export type CardStage = 'idle' | 'listening' | 'voice';
 
@@ -36,6 +42,7 @@ interface LayoutMetrics {
   controlSize: number;
   buttonRadiusClass: string;
   modeRadiusClass: string;
+  inputWellRadiusClass: string;
 }
 
 function getLayoutMetrics(
@@ -49,58 +56,81 @@ function getLayoutMetrics(
   switch (layout) {
     case 'crest-frame':
       return {
-        width: isExpanded ? (isTile ? 404 : 468) : isTile ? 526 : 690,
-        height: isExpanded ? (isTile ? 306 : 332) : isTile ? 186 : 204,
+        width: isExpanded ? (isTile ? 406 : 470) : isTile ? 528 : 692,
+        height: isExpanded ? (isTile ? 310 : 336) : isTile ? 192 : 210,
         radius: isExpanded ? 32 : 24,
-        controlSize: isExpanded ? 42 : isTile ? 48 : 54,
+        controlSize: isExpanded ? 42 : isTile ? 46 : 52,
         buttonRadiusClass: 'rounded-[13px]',
         modeRadiusClass: 'rounded-[12px]',
+        inputWellRadiusClass: 'rounded-[14px]',
       };
     case 'faceted-slab':
       return {
         width: isExpanded ? (isTile ? 416 : 480) : isTile ? 536 : 704,
-        height: isExpanded ? (isTile ? 290 : 318) : isIdle ? (isTile ? 104 : 114) : isTile ? 152 : 168,
+        height: isExpanded ? (isTile ? 298 : 324) : isIdle ? (isTile ? 108 : 118) : isTile ? 158 : 172,
         radius: isExpanded ? 18 : 12,
         controlSize: isExpanded ? 40 : isTile ? 44 : 48,
         buttonRadiusClass: 'rounded-[10px]',
         modeRadiusClass: 'rounded-[9px]',
+        inputWellRadiusClass: 'rounded-[10px]',
       };
     case 'astral-pill':
       return {
-        width: isExpanded ? (isTile ? 386 : 448) : isTile ? 508 : 650,
-        height: isExpanded ? (isTile ? 314 : 344) : isIdle ? (isTile ? 90 : 100) : isTile ? 148 : 162,
-        radius: isExpanded ? 48 : isIdle ? 45 : 42,
-        controlSize: isExpanded ? 42 : isTile ? 46 : 50,
-        buttonRadiusClass: 'rounded-full',
-        modeRadiusClass: 'rounded-full',
+        width: isExpanded ? (isTile ? 404 : 466) : isTile ? 524 : 676,
+        height: isExpanded ? (isTile ? 326 : 352) : isIdle ? (isTile ? 104 : 114) : isTile ? 172 : 188,
+        radius: isExpanded ? 22 : 16,
+        controlSize: isExpanded ? 42 : isTile ? 44 : 48,
+        buttonRadiusClass: 'rounded-[11px]',
+        modeRadiusClass: 'rounded-[11px]',
+        inputWellRadiusClass: 'rounded-[12px]',
       };
     case 'botanical-dock':
       return {
         width: isExpanded ? (isTile ? 412 : 476) : isTile ? 524 : 688,
-        height: isExpanded ? (isTile ? 300 : 328) : isTile ? 188 : 206,
+        height: isExpanded ? (isTile ? 304 : 332) : isTile ? 194 : 212,
         radius: isExpanded ? 32 : 26,
         controlSize: isExpanded ? 40 : isTile ? 46 : 52,
         buttonRadiusClass: 'rounded-[15px]',
         modeRadiusClass: 'rounded-[14px]',
+        inputWellRadiusClass: 'rounded-[15px]',
       };
     case 'parchment-folio':
       return {
         width: isExpanded ? (isTile ? 422 : 484) : isTile ? 528 : 684,
-        height: isExpanded ? (isTile ? 296 : 324) : isTile ? 184 : 202,
+        height: isExpanded ? (isTile ? 302 : 328) : isTile ? 190 : 208,
         radius: isExpanded ? 14 : 10,
-        controlSize: isExpanded ? 42 : isTile ? 48 : 52,
+        controlSize: isExpanded ? 42 : isTile ? 46 : 50,
         buttonRadiusClass: 'rounded-[8px]',
         modeRadiusClass: 'rounded-[8px]',
+        inputWellRadiusClass: 'rounded-[9px]',
       };
     case 'patronus-orb':
       return {
-        width: isExpanded ? (isTile ? 396 : 462) : isTile ? 508 : 660,
-        height: isExpanded ? (isTile ? 310 : 338) : isTile ? 188 : 206,
+        width: isExpanded ? (isTile ? 398 : 464) : isTile ? 512 : 664,
+        height: isExpanded ? (isTile ? 314 : 342) : isTile ? 194 : 212,
         radius: isExpanded ? 52 : 36,
-        controlSize: isExpanded ? 42 : isTile ? 46 : 52,
+        controlSize: isExpanded ? 42 : isTile ? 44 : 50,
         buttonRadiusClass: 'rounded-full',
         modeRadiusClass: 'rounded-full',
+        inputWellRadiusClass: 'rounded-full',
       };
+  }
+}
+
+function renderHeroEmblem(effect: AvengersEffect, className = 'w-[18px] h-[18px]') {
+  switch (effect) {
+    case 'arcreactor':
+      return <ArcReactorEmblem className={className} />;
+    case 'shield':
+      return <ShieldStarEmblem className={className} />;
+    case 'mjolnir':
+      return <MjolnirEmblem className={className} />;
+    case 'eldritch':
+      return <SanctumSealEmblem className={className} />;
+    case 'wakanda':
+      return <PantherCrestEmblem className={className} />;
+    case 'infinity':
+      return <InfinityCrestEmblem className={className} />;
   }
 }
 
@@ -113,10 +143,20 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
   onClaimVoice,
   size = 'full',
 }) => {
-  const {theme, palette, magicEffect, componentLayout, useSerifTranscript, agentModes, defaultPrompt} =
-    variation;
+  const {
+    theme,
+    palette,
+    avengersEffect,
+    componentLayout,
+    useDisplayTranscript,
+    barKicker,
+    idlePlaceholder,
+    listeningPlaceholder,
+    agentModes,
+    defaultPrompt,
+  } = variation;
 
-  const [mode, setMode] = useState<string>(agentModes[0] ?? 'Charms');
+  const [mode, setMode] = useState<string>(agentModes[0] ?? 'Diagnostics');
   const [agentMenuOpen, setAgentMenuOpen] = useState(false);
   const [plusMenuOpen, setPlusMenuOpen] = useState(false);
   const [localInput, setLocalInput] = useState('');
@@ -142,7 +182,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
   const isAstralSymmetricVoice = componentLayout === 'astral-pill' && isExpanded;
 
   useEffect(() => {
-    setMode(variation.agentModes[0] ?? 'Charms');
+    setMode(variation.agentModes[0] ?? 'Diagnostics');
     setLocalTranscript(variation.defaultPrompt);
     setLocalInput('');
     setAgentMenuOpen(false);
@@ -265,7 +305,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
           borderColor: theme.buttonBorder,
           color: theme.buttonText,
         }}
-        className={`${metrics.buttonRadiusClass} border flex items-center justify-center transition-transform duration-150 hover:brightness-110 active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60`}
+        className={`${metrics.buttonRadiusClass} border flex items-center justify-center transition-transform duration-150 hover:brightness-110 active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60`}
       >
         <PlusIcon
           className={`w-[19px] h-[19px] transition-transform duration-150 ${
@@ -281,7 +321,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
             initial={{opacity: 0, y: 6, scale: 0.97}}
             animate={{opacity: 1, y: 0, scale: 1}}
             exit={{opacity: 0, y: 4, scale: 0.97}}
-            transition={{duration: 0.15, ease: [0.16, 1, 0.3, 1]}}
+            transition={{duration: 0.18, ease: [0.22, 1, 0.36, 1]}}
             style={{
               backgroundColor: theme.popoverBg,
               borderColor: theme.popoverBorder,
@@ -350,7 +390,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
           borderColor: theme.buttonBorder,
           color: theme.buttonText,
         }}
-        className={`h-[40px] px-[16px] ${metrics.modeRadiusClass} border text-[13.5px] font-normal tracking-[-0.005em] inline-flex items-center gap-[7px] transition-transform duration-150 hover:brightness-110 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60`}
+        className={`h-[40px] px-[15px] ${metrics.modeRadiusClass} border text-[13.5px] font-normal tracking-[-0.005em] inline-flex items-center gap-[7px] transition-transform duration-150 hover:brightness-110 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60`}
       >
         <span>{mode}</span>
         <ChevronDownIcon
@@ -364,11 +404,11 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
         {agentMenuOpen && (
           <motion.div
             role="listbox"
-            aria-label="Select subject mode"
+            aria-label="Select command mode"
             initial={{opacity: 0, y: 6, scale: 0.97}}
             animate={{opacity: 1, y: 0, scale: 1}}
             exit={{opacity: 0, y: 4, scale: 0.97}}
-            transition={{duration: 0.15, ease: [0.16, 1, 0.3, 1]}}
+            transition={{duration: 0.18, ease: [0.22, 1, 0.36, 1]}}
             style={{
               backgroundColor: theme.popoverBg,
               borderColor: theme.popoverBorder,
@@ -412,8 +452,8 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
 
   const renderMicButton = (overrideSize?: number, forceCircular = false) => {
     const btnSize = overrideSize ?? metrics.controlSize;
-    const isWaxSeal = componentLayout === 'parchment-folio';
-    const radiusClass = forceCircular || isWaxSeal ? 'rounded-full' : metrics.buttonRadiusClass;
+    const isKineticOrb = componentLayout === 'parchment-folio';
+    const radiusClass = forceCircular || isKineticOrb ? 'rounded-full' : metrics.buttonRadiusClass;
 
     return (
       <div className="relative">
@@ -444,27 +484,27 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
           style={{
             backgroundColor: isActivelyRecognizing
               ? theme.activeMicBg
-              : isWaxSeal
-                ? '#8b1e24'
+              : isKineticOrb
+                ? '#6d28d9'
                 : theme.buttonBg,
             borderColor: isActivelyRecognizing
               ? theme.activeMicBorder
-              : isWaxSeal
-                ? 'rgba(127, 29, 29, 0.55)'
+              : isKineticOrb
+                ? 'rgba(109, 40, 217, 0.58)'
                 : theme.buttonBorder,
             color:
-              isActivelyRecognizing || isWaxSeal
-                ? '#fdf4e7'
+              isActivelyRecognizing || isKineticOrb
+                ? '#f8fafc'
                 : isExpanded
                   ? theme.buttonText
                   : theme.buttonMutedText,
             boxShadow: isActivelyRecognizing
               ? theme.activeMicGlow
-              : isWaxSeal
-                ? 'inset 0 0 0 3px rgba(250, 240, 224, 0.16), 0 4px 12px rgba(127, 29, 29, 0.28)'
+              : isKineticOrb
+                ? 'inset 0 0 0 2px rgba(233, 213, 255, 0.22), 0 4px 14px rgba(109, 40, 217, 0.32)'
                 : 'none',
           }}
-          className={`relative ${radiusClass} flex items-center justify-center border transition-colors duration-200 hover:brightness-110 active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60`}
+          className={`relative ${radiusClass} flex items-center justify-center border transition-colors duration-200 hover:brightness-110 active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60`}
         >
           {isExpanded ? (
             <TopMicIcon className="w-[17px] h-[17px]" />
@@ -493,14 +533,14 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
         borderColor: theme.buttonBorder,
         color: theme.buttonText,
       }}
-      className={`${metrics.buttonRadiusClass} flex items-center justify-center border transition-colors duration-150 hover:brightness-110 active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60`}
+      className={`${metrics.buttonRadiusClass} flex items-center justify-center border transition-colors duration-150 hover:brightness-110 active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60`}
     >
       <CloseIcon className={isExpanded ? 'w-[15px] h-[15px]' : 'w-[16px] h-[16px]'} />
     </motion.button>
   );
 
   const renderWaveformTrigger = () => {
-    const isWaxSeal = componentLayout === 'parchment-folio';
+    const isKineticOrb = componentLayout === 'parchment-folio';
     return (
       <motion.button
         key="waveform-trigger"
@@ -515,14 +555,14 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
         style={{
           width: metrics.controlSize,
           height: metrics.controlSize,
-          backgroundColor: isWaxSeal ? '#8b1e24' : theme.buttonBg,
-          borderColor: isWaxSeal ? 'rgba(127, 29, 29, 0.55)' : theme.buttonBorder,
-          color: isWaxSeal ? '#fdf4e7' : theme.buttonText,
-          boxShadow: isWaxSeal
-            ? 'inset 0 0 0 3px rgba(250, 240, 224, 0.16), 0 4px 12px rgba(127, 29, 29, 0.25)'
+          backgroundColor: isKineticOrb ? '#6d28d9' : theme.buttonBg,
+          borderColor: isKineticOrb ? 'rgba(109, 40, 217, 0.58)' : theme.buttonBorder,
+          color: isKineticOrb ? '#f8fafc' : theme.buttonText,
+          boxShadow: isKineticOrb
+            ? 'inset 0 0 0 2px rgba(233, 213, 255, 0.22), 0 4px 14px rgba(109, 40, 217, 0.3)'
             : 'none',
         }}
-        className={`${isWaxSeal ? 'rounded-full' : metrics.buttonRadiusClass} border flex items-center justify-center transition-transform duration-150 hover:brightness-110 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60`}
+        className={`${isKineticOrb ? 'rounded-full' : metrics.buttonRadiusClass} border flex items-center justify-center transition-transform duration-150 hover:brightness-110 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60`}
       >
         <WaveformIcon className="w-[21px] h-[21px]" />
       </motion.button>
@@ -553,89 +593,101 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
     </div>
   );
 
+  const renderAvengersInputField = (placeholder: string, centered: boolean, fieldKey: string) => (
+    <motion.div
+      key={fieldKey}
+      initial={{opacity: 0, y: 4}}
+      animate={{opacity: 1, y: 0}}
+      exit={{opacity: 0, y: -4}}
+      transition={SMOOTH_TEXT}
+      style={{
+        backgroundColor: theme.inputWellBg,
+        borderColor: theme.inputWellBorder,
+      }}
+      className={`w-full border backdrop-blur-sm flex items-center gap-3 transition-colors duration-300 ${
+        metrics.inputWellRadiusClass
+      } ${
+        isSingleRowCompact
+          ? 'px-3.5 py-2'
+          : centered
+            ? 'px-4 py-2.5 justify-center'
+            : 'px-4 py-2.5'
+      }`}
+    >
+      <span
+        style={{color: theme.emblemColor}}
+        className="shrink-0 flex items-center justify-center opacity-90"
+      >
+        {renderHeroEmblem(avengersEffect, isSingleRowCompact ? 'w-[18px] h-[18px]' : 'w-[20px] h-[20px]')}
+      </span>
+
+      <input
+        type="text"
+        value={localInput}
+        onChange={(e) => setLocalInput(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && localInput.trim()) {
+            setLocalTranscript(localInput.trim());
+            onStageChange('voice');
+          }
+        }}
+        placeholder={placeholder}
+        aria-label={`${variation.name} text bar`}
+        style={{
+          color: theme.inputText,
+          ['--placeholder-color' as string]: theme.placeholderText,
+        }}
+        className={`w-full min-w-0 bg-transparent leading-[1.3] tracking-[-0.01em] font-normal outline-none placeholder:text-[var(--placeholder-color)] ${
+          centered ? 'text-center' : 'text-left'
+        } ${
+          isSingleRowCompact
+            ? 'text-[15px] sm:text-[16px]'
+            : isTile
+              ? 'text-[16.5px] sm:text-[18px]'
+              : 'text-[18.5px] sm:text-[20px]'
+        }`}
+      />
+
+      {!isSingleRowCompact && !centered && (
+        <span
+          style={{color: theme.emblemColor}}
+          className="hidden sm:inline-block font-display text-[11px] tracking-[0.08em] opacity-65 whitespace-nowrap shrink-0"
+        >
+          {barKicker}
+        </span>
+      )}
+    </motion.div>
+  );
+
   const renderPromptRegion = (centered = false) => {
     const alignCenter = isExpanded || centered;
     return (
       <div
-        className={`w-full flex ${
+        className={`w-full flex flex-col ${
           alignCenter
             ? 'items-center justify-center text-center'
-            : 'items-center justify-start text-left'
-        } ${isExpanded ? 'min-h-[70px]' : 'min-h-[30px]'}`}
+            : 'items-stretch justify-center text-left'
+        } ${isExpanded ? 'min-h-[82px]' : 'min-h-[42px]'}`}
       >
+        {isExpanded && (
+          <div className="inline-flex items-center justify-center gap-2 mb-2.5 opacity-85">
+            <span style={{color: theme.emblemColor}} className="flex items-center">
+              {renderHeroEmblem(avengersEffect, 'w-[16px] h-[16px]')}
+            </span>
+            <span
+              style={{color: theme.emblemColor}}
+              className="font-display text-[12px] tracking-[0.09em] whitespace-nowrap"
+            >
+              {barKicker}
+            </span>
+          </div>
+        )}
+
         <AnimatePresence mode="wait">
           {isIdle ? (
-            <motion.div
-              key="idle-input"
-              initial={{opacity: 0, y: 4}}
-              animate={{opacity: 1, y: 0}}
-              exit={{opacity: 0, y: -4}}
-              transition={SMOOTH_TEXT}
-              className="w-full"
-            >
-              <input
-                type="text"
-                value={localInput}
-                onChange={(e) => setLocalInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && localInput.trim()) {
-                    setLocalTranscript(localInput.trim());
-                    onStageChange('voice');
-                  }
-                }}
-                placeholder="Ask me anything..."
-                aria-label={`${variation.name} input`}
-                style={{
-                  color: theme.inputText,
-                  ['--placeholder-color' as string]: theme.placeholderText,
-                }}
-                className={`w-full bg-transparent leading-[1.3] tracking-[-0.015em] font-normal outline-none placeholder:text-[var(--placeholder-color)] ${
-                  alignCenter ? 'text-center' : 'text-left'
-                } ${
-                  isSingleRowCompact
-                    ? 'text-[16.5px] sm:text-[18px]'
-                    : isTile
-                      ? 'text-[18.5px] sm:text-[20px]'
-                      : 'text-[21px] sm:text-[23px]'
-                }`}
-              />
-            </motion.div>
+            renderAvengersInputField(idlePlaceholder, centered, 'idle-input')
           ) : isListeningBar ? (
-            <motion.div
-              key="listening-input"
-              initial={{opacity: 0, y: 4}}
-              animate={{opacity: 1, y: 0}}
-              exit={{opacity: 0, y: -4}}
-              transition={SMOOTH_TEXT}
-              className="w-full"
-            >
-              <input
-                type="text"
-                value={localInput}
-                onChange={(e) => setLocalInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && localInput.trim()) {
-                    setLocalTranscript(localInput.trim());
-                    onStageChange('voice');
-                  }
-                }}
-                placeholder="Listening..."
-                aria-label={`${variation.name} listening input`}
-                style={{
-                  color: theme.inputText,
-                  ['--placeholder-color' as string]: theme.placeholderText,
-                }}
-                className={`w-full bg-transparent leading-[1.3] tracking-[-0.015em] font-normal outline-none placeholder:text-[var(--placeholder-color)] ${
-                  alignCenter ? 'text-center' : 'text-left'
-                } ${
-                  isSingleRowCompact
-                    ? 'text-[16.5px] sm:text-[18px]'
-                    : isTile
-                      ? 'text-[18.5px] sm:text-[20px]'
-                      : 'text-[21px] sm:text-[23px]'
-                }`}
-              />
-            </motion.div>
+            renderAvengersInputField(listeningPlaceholder, centered, 'listening-input')
           ) : isActivelyRecognizing ? (
             <motion.div
               key="voice-streaming"
@@ -645,17 +697,17 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
               transition={SMOOTH_TEXT}
               aria-live="polite"
               className={`w-full max-w-[360px] text-center leading-[1.42] px-2 ${
-                useSerifTranscript ? 'font-display tracking-[0.01em]' : 'tracking-[-0.01em]'
+                useDisplayTranscript ? 'font-display tracking-[0.015em]' : 'tracking-[-0.01em]'
               } ${isTile ? 'text-[15.5px] sm:text-[17px]' : 'text-[17px] sm:text-[19px]'}`}
             >
               {finalWords.length === 0 && interimWords.length === 0 ? (
                 <motion.span
                   initial={{opacity: 0.45}}
                   animate={{opacity: [0.45, 0.9, 0.45]}}
-                  transition={{duration: 1.6, repeat: Infinity, ease: 'easeInOut'}}
+                  transition={{duration: 1.8, repeat: Infinity, ease: 'easeInOut'}}
                   style={{color: theme.placeholderText}}
                 >
-                  Listening...
+                  {listeningPlaceholder}
                 </motion.span>
               ) : (
                 <p className="flex flex-wrap items-center justify-center gap-x-[5px] gap-y-0.5 text-balance">
@@ -664,7 +716,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
                       key={`vf-${idx}-${word}`}
                       initial={{opacity: 0, y: 5, filter: 'blur(4px)'}}
                       animate={{opacity: 1, y: 0, filter: 'blur(0px)'}}
-                      transition={{duration: 0.24, ease: [0.16, 1, 0.3, 1]}}
+                      transition={{duration: 0.28, ease: [0.22, 1, 0.36, 1]}}
                       style={{color: theme.inputText}}
                     >
                       {word}
@@ -675,7 +727,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
                       key={`vi-${idx}-${word}`}
                       initial={{opacity: 0, y: 4, filter: 'blur(3px)'}}
                       animate={{opacity: 0.72, y: 0, filter: 'blur(0px)'}}
-                      transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
+                      transition={{duration: 0.22, ease: [0.22, 1, 0.36, 1]}}
                       style={{color: theme.interimText}}
                     >
                       {word}
@@ -699,8 +751,8 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
                 rows={2}
                 aria-label={`${variation.name} transcript`}
                 style={{color: theme.inputText}}
-                className={`w-full max-w-[360px] resize-none overflow-hidden bg-transparent text-center leading-[1.42] outline-none focus-visible:ring-1 focus-visible:ring-amber-400/30 rounded-xl px-2 py-1 ${
-                  useSerifTranscript ? 'font-display tracking-[0.01em]' : 'tracking-[-0.01em]'
+                className={`w-full max-w-[360px] resize-none overflow-hidden bg-transparent text-center leading-[1.42] outline-none focus-visible:ring-1 focus-visible:ring-sky-400/30 rounded-xl px-2 py-1 ${
+                  useDisplayTranscript ? 'font-display tracking-[0.015em]' : 'tracking-[-0.01em]'
                 } ${isTile ? 'text-[15.5px] sm:text-[17px]' : 'text-[17px] sm:text-[19px]'}`}
               />
             </motion.div>
@@ -710,86 +762,151 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
     );
   };
 
-  // Distinct structural ornaments per Harry Potter component architecture
+  // Hero-specific armor, shield, rune, weave, and cosmic inlays across the entire text bar
   const renderArchitecturalOrnaments = () => {
     if (componentLayout === 'crest-frame') {
-      // Gryffindor Hearth: Brass four-corner crest brackets + subtle inner gilt frame
+      // Iron Man: Stark gold HUD corner brackets + top cyan armor scanline
       const cornerStyle = {borderColor: theme.ornamentColor};
       return (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-[10px] z-30">
-          <span
-            style={cornerStyle}
-            className="absolute top-0 left-0 w-3.5 h-3.5 border-t-[1.5px] border-l-[1.5px] rounded-tl-[6px]"
+        <>
+          <div
+            aria-hidden="true"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 15%, rgba(56,189,248,0.55) 50%, transparent 85%)',
+            }}
+            className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-30"
           />
-          <span
-            style={cornerStyle}
-            className="absolute top-0 right-0 w-3.5 h-3.5 border-t-[1.5px] border-r-[1.5px] rounded-tr-[6px]"
-          />
-          <span
-            style={cornerStyle}
-            className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-[1.5px] border-l-[1.5px] rounded-bl-[6px]"
-          />
-          <span
-            style={cornerStyle}
-            className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-[1.5px] border-r-[1.5px] rounded-br-[6px]"
-          />
-        </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-[9px] z-30">
+            <span
+              style={cornerStyle}
+              className="absolute top-0 left-0 w-4 h-4 border-t-[1.5px] border-l-[1.5px] rounded-tl-[6px]"
+            />
+            <span
+              style={cornerStyle}
+              className="absolute top-0 right-0 w-4 h-4 border-t-[1.5px] border-r-[1.5px] rounded-tr-[6px]"
+            />
+            <span
+              style={cornerStyle}
+              className="absolute bottom-0 left-0 w-4 h-4 border-b-[1.5px] border-l-[1.5px] rounded-bl-[6px]"
+            />
+            <span
+              style={cornerStyle}
+              className="absolute bottom-0 right-0 w-4 h-4 border-b-[1.5px] border-r-[1.5px] rounded-br-[6px]"
+            />
+          </div>
+        </>
       );
     }
 
     if (componentLayout === 'faceted-slab') {
-      // Slytherin Dungeon: Crisp silver-emerald top stone bevel accent
-      return (
-        <div
-          aria-hidden="true"
-          style={{
-            background: `linear-gradient(90deg, transparent 8%, ${theme.ornamentColor} 50%, transparent 92%)`,
-          }}
-          className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-30 opacity-80"
-        />
-      );
-    }
-
-    if (componentLayout === 'astral-pill') {
-      // Ravenclaw Astral: Subtle bronze observatory meridian inner hairline ring
-      return (
-        <motion.div
-          aria-hidden="true"
-          initial={false}
-          animate={{borderRadius: Math.max(12, metrics.radius - 6)}}
-          transition={SMOOTH_MORPH}
-          style={{borderColor: theme.ornamentColor}}
-          className="pointer-events-none absolute inset-[6px] border border-dashed opacity-40 z-30"
-        />
-      );
-    }
-
-    if (componentLayout === 'parchment-folio') {
-      // Marauder's Parchment: Double-ruled sepia bookplate folio frame
-      return (
-        <div
-          aria-hidden="true"
-          style={{
-            borderColor: theme.ornamentColor,
-            borderRadius: Math.max(4, metrics.radius - 5),
-          }}
-          className="pointer-events-none absolute inset-[7px] border z-30"
-        />
-      );
-    }
-
-    if (componentLayout === 'patronus-orb') {
-      // Expecto Patronum: Moonlit silver crown arc along upper rim
+      // Captain America: Iconic Crimson -> Silver -> Cobalt Vibranium top bar trim
       return (
         <div
           aria-hidden="true"
           style={{
             background:
-              'radial-gradient(65% 45% at 50% 0%, rgba(224, 242, 254, 0.16), transparent 72%)',
-            borderRadius: metrics.radius,
+              'linear-gradient(90deg, transparent 4%, #dc2626 24%, #e2e8f0 50%, #2563eb 76%, transparent 96%)',
           }}
-          className="pointer-events-none absolute inset-0 z-10"
+          className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] z-30 opacity-90"
         />
+      );
+    }
+
+    if (componentLayout === 'astral-pill') {
+      // Thor: Forged Asgardian electric storm rail, steel armor seam & Norse corner chevrons
+      const runeColor = theme.ornamentColor;
+      return (
+        <>
+          <div
+            aria-hidden="true"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 6%, rgba(56,189,248,0.4) 26%, rgba(224,242,254,0.92) 50%, rgba(56,189,248,0.4) 74%, transparent 94%)',
+              boxShadow: '0 0 14px rgba(56, 189, 248, 0.65)',
+            }}
+            className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] z-30"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-[8px] z-30">
+            <span
+              style={{borderColor: runeColor}}
+              className="absolute top-0 left-0 w-3.5 h-3.5 border-t-[2px] border-l-[2px] rounded-tl-[4px] opacity-75"
+            />
+            <span
+              style={{borderColor: runeColor}}
+              className="absolute top-0 right-0 w-3.5 h-3.5 border-t-[2px] border-r-[2px] rounded-tr-[4px] opacity-75"
+            />
+            <span
+              style={{borderColor: runeColor}}
+              className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-[2px] border-l-[2px] rounded-bl-[4px] opacity-55"
+            />
+            <span
+              style={{borderColor: runeColor}}
+              className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-[2px] border-r-[2px] rounded-br-[4px] opacity-55"
+            />
+          </div>
+        </>
+      );
+    }
+
+    if (componentLayout === 'botanical-dock') {
+      // Doctor Strange: Sanctum top golden mystic arc accent
+      return (
+        <div
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(90deg, transparent 10%, rgba(251,146,60,0.6) 38%, rgba(253,224,71,0.75) 50%, rgba(251,146,60,0.6) 62%, transparent 90%)',
+          }}
+          className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-30"
+        />
+      );
+    }
+
+    if (componentLayout === 'parchment-folio') {
+      // Black Panther Wakanda Lab: Double geometric border + subtle Wakandan vibranium lattice pattern
+      return (
+        <>
+          <div
+            aria-hidden="true"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(60deg, rgba(109,40,217,0.032) 0px, rgba(109,40,217,0.032) 1px, transparent 1px, transparent 14px), repeating-linear-gradient(-60deg, rgba(109,40,217,0.032) 0px, rgba(109,40,217,0.032) 1px, transparent 1px, transparent 14px)',
+              borderRadius: metrics.radius,
+            }}
+            className="pointer-events-none absolute inset-0 z-10"
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              borderColor: theme.ornamentColor,
+              borderRadius: Math.max(4, metrics.radius - 5),
+            }}
+            className="pointer-events-none absolute inset-[7px] border z-30"
+          />
+        </>
+      );
+    }
+
+    if (componentLayout === 'patronus-orb') {
+      // Infinity Stones: Six miniature spectral stone bars inset at the crown of the monolith
+      const stoneColors = ['#a855f7', '#3b82f6', '#ef4444', '#f97316', '#22c55e', '#facc15'];
+      return (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[10px] left-1/2 -translate-x-1/2 flex items-center gap-2 z-30"
+        >
+          {stoneColors.map((hex) => (
+            <span
+              key={hex}
+              style={{
+                backgroundColor: hex,
+                boxShadow: `0 0 8px ${hex}`,
+              }}
+              className="w-3 h-[2.5px] rounded-full opacity-85"
+            />
+          ))}
+        </div>
       );
     }
 
@@ -798,25 +915,25 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
 
   // Render layout-specific interior structure
   const renderInteriorLayout = () => {
-    // 1. Slytherin & Ravenclaw compact single-row command bar in Idle/Listening
+    // 1. Captain America & Thor compact single-row command bar in Idle/Listening
     if (isSingleRowCompact) {
       return (
         <div
-          className={`relative z-20 flex items-center justify-between gap-3.5 w-full h-full px-5 sm:px-6 ${
-            isListeningBar ? 'pb-7 pt-2' : ''
+          className={`relative z-20 flex items-center justify-between gap-3 w-full h-full px-4 sm:px-5 ${
+            isListeningBar ? (componentLayout === 'astral-pill' ? 'pb-14 pt-2' : 'pb-7 pt-2') : ''
           }`}
         >
           {renderLeftControl()}
-          <div className="flex-1 min-w-0 px-1">{renderPromptRegion(false)}</div>
+          <div className="flex-1 min-w-0">{renderPromptRegion(false)}</div>
           {renderRightControls()}
         </div>
       );
     }
 
-    // 2. Ravenclaw Astral expanded voice mode: Symmetrical observatory control triad (Mode — Centered Mic Orb — Close)
+    // 2. Thor expanded voice mode: Forged Asgardian storm triad elevated clearly above Mjolnir & lightning
     if (isAstralSymmetricVoice) {
       return (
-        <div className="relative z-20 flex flex-col justify-between w-full h-full px-7 pt-10 pb-[72px]">
+        <div className="relative z-20 flex flex-col justify-between w-full h-full px-6 pt-8 pb-[96px]">
           {renderPromptRegion(true)}
           <div className="grid grid-cols-3 items-center gap-2">
             <div className="flex justify-start">{renderModeDropdown()}</div>
@@ -827,13 +944,13 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
       );
     }
 
-    // 3. Hufflepuff Greenhouse: Split two-zone botanical card with recessed lower control shelf
+    // 3. Doctor Strange: Split two-zone Sanctum bar with recessed lower golden control shelf
     if (isBotanicalDock) {
       return (
         <div className="relative z-20 flex flex-col justify-between w-full h-full">
           <div
             className={`flex-1 flex flex-col justify-center ${
-              isExpanded ? 'px-7 pt-8 pb-4' : 'px-6 pt-5 pb-3'
+              isExpanded ? 'px-6 pt-7 pb-3' : 'px-5 pt-4 pb-2.5'
             }`}
           >
             {renderPromptRegion(isExpanded)}
@@ -846,7 +963,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
               borderBottomRightRadius: metrics.radius,
             }}
             className={`border-t backdrop-blur-sm flex items-center justify-between gap-4 ${
-              isExpanded ? 'px-6 py-3.5 mb-12 mx-4 rounded-2xl border' : 'px-5 py-3.5'
+              isExpanded ? 'px-5 py-3 mb-12 mx-4 rounded-2xl border' : 'px-5 py-3'
             }`}
           >
             {renderLeftControl()}
@@ -856,16 +973,16 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
       );
     }
 
-    // 4. Expecto Patronum: Centered floating luminous control bar hovering above the Patronus halo
+    // 4. Infinity Stones: Centered floating cosmic control dock hovering above the six stones
     if (isPatronusCenterDock) {
       return (
         <motion.div
           initial={false}
           animate={{
-            paddingLeft: isExpanded ? 30 : 24,
-            paddingRight: isExpanded ? 30 : 24,
-            paddingTop: isExpanded ? (isTile ? 36 : 44) : isTile ? 24 : 28,
-            paddingBottom: isExpanded ? (isTile ? 68 : 76) : isTile ? 22 : 26,
+            paddingLeft: isExpanded ? 28 : 24,
+            paddingRight: isExpanded ? 28 : 24,
+            paddingTop: isExpanded ? (isTile ? 34 : 42) : isTile ? 26 : 30,
+            paddingBottom: isExpanded ? (isTile ? 66 : 74) : isTile ? 20 : 24,
           }}
           transition={SMOOTH_MORPH}
           className="relative z-20 flex flex-col items-center justify-between w-full h-full"
@@ -877,7 +994,7 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
               backgroundColor: theme.dockBg,
               borderColor: theme.dividerColor,
             }}
-            className="inline-flex items-center gap-2.5 px-2.5 py-2 rounded-full border backdrop-blur-md shadow-[0_10px_28px_rgba(2,8,22,0.5)]"
+            className="inline-flex items-center gap-2.5 px-2.5 py-1.5 rounded-full border backdrop-blur-md shadow-[0_10px_28px_rgba(2,8,22,0.5)]"
           >
             {renderLeftControl()}
             <span
@@ -891,15 +1008,15 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
       );
     }
 
-    // 5. Gryffindor Hearth & Marauder's Parchment: Framed two-row architectural card
+    // 5. Iron Man HUD & Black Panther Wakanda Lab: Framed two-row architectural bar
     return (
       <motion.div
         initial={false}
         animate={{
-          paddingLeft: isExpanded ? (isTile ? 28 : 36) : isTile ? 24 : 30,
-          paddingRight: isExpanded ? (isTile ? 28 : 36) : isTile ? 24 : 30,
-          paddingTop: isExpanded ? (isTile ? 36 : 44) : isTile ? 22 : 26,
-          paddingBottom: isExpanded ? (isTile ? 68 : 78) : isTile ? 20 : 24,
+          paddingLeft: isExpanded ? (isTile ? 26 : 34) : isTile ? 22 : 28,
+          paddingRight: isExpanded ? (isTile ? 26 : 34) : isTile ? 22 : 28,
+          paddingTop: isExpanded ? (isTile ? 32 : 40) : isTile ? 20 : 24,
+          paddingBottom: isExpanded ? (isTile ? 66 : 74) : isTile ? 18 : 22,
         }}
         transition={SMOOTH_MORPH}
         className="relative z-20 flex flex-col justify-between w-full h-full"
@@ -928,7 +1045,10 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
         y: hovered ? -1.5 : 0,
       }}
       transition={SMOOTH_MORPH}
-      style={{boxShadow: theme.cardShadow}}
+      style={{
+        boxShadow: theme.cardShadow,
+        backgroundImage: isExpanded ? theme.cardVoiceGradient : theme.cardIdleGradient,
+      }}
       className="relative max-w-full select-none"
     >
       {/* Subtle Rim / Bezel */}
@@ -941,13 +1061,13 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
         className="pointer-events-none absolute inset-0 z-30 transition-shadow duration-500"
       />
 
-      {/* Per-Variation Architectural Ornaments */}
+      {/* Per-Hero Architectural Armor & Emblem Ornaments */}
       {renderArchitecturalOrnaments()}
 
-      {/* Distinct Component Layout Content */}
+      {/* Distinct Avengers Text Bar & Control Layout */}
       {renderInteriorLayout()}
 
-      {/* Full-Height Clipped Voice-Depth Magical Particle Layer (Zero Horizontal Crop) */}
+      {/* Full-Height Clipped Voice-Depth Avengers Canvas Layer (Zero Horizontal Crop) */}
       <motion.div
         initial={false}
         animate={{borderRadius: metrics.radius}}
@@ -957,16 +1077,16 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
         <AnimatePresence initial={false}>
           {isListeningBar && (
             <motion.div
-              key="listening-magic"
+              key="listening-avengers"
               initial={{opacity: 0, y: 12}}
               animate={{opacity: 1, y: 0}}
               exit={{opacity: 0, y: 12}}
               transition={SMOOTH_WAVE}
               className="absolute inset-0"
             >
-              <MagicParticleWave
+              <AvengersParticleWave
                 variant="listening-bar"
-                magicEffect={magicEffect}
+                avengersEffect={avengersEffect}
                 audioBandsRef={voice.audioBandsRef}
                 hoverRef={hoverRef}
                 palette={palette}
@@ -979,16 +1099,16 @@ export const MorphingVoiceCard: React.FC<MorphingVoiceCardProps> = ({
 
           {isExpanded && (
             <motion.div
-              key="voice-magic"
+              key="voice-avengers"
               initial={{opacity: 0, y: 12}}
               animate={{opacity: 1, y: 0}}
               exit={{opacity: 0, y: 12}}
               transition={SMOOTH_WAVE}
               className="absolute inset-0"
             >
-              <MagicParticleWave
+              <AvengersParticleWave
                 variant="top-card"
-                magicEffect={magicEffect}
+                avengersEffect={avengersEffect}
                 audioBandsRef={voice.audioBandsRef}
                 hoverRef={hoverRef}
                 palette={palette}

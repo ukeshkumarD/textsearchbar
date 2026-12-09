@@ -36,10 +36,10 @@ interface SpeechRecognitionLike {
 type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
 const DEMO_PHRASES = [
-  'Set a timer for ten minutes and remind',
-  'Play calm ambient focus audio for thirty minutes',
-  'Remind me to review the design notes at four',
-  'Draft a quick reminder for tomorrow morning',
+  'Run diagnostics on the Mark 85 flight stabilizers',
+  'Coordinate Avengers perimeter rally points across Manhattan',
+  'Open the Bifrost bridge to New Asgard on my mark',
+  'Calibrate the Vibranium kinetic weave absorption threshold',
 ];
 
 export type ListeningMode = 'off' | 'ambient' | 'recognize';
@@ -58,7 +58,7 @@ export interface VoiceRecognitionController {
   clearTranscript: () => void;
 }
 
-const DEFAULT_EXPANDED_TEXT = 'Set a timer for ten minutes and\nremind';
+const DEFAULT_EXPANDED_TEXT = 'Run diagnostics on the Mark 85\nflight stabilizers and power core';
 
 export function useVoiceRecognition(): VoiceRecognitionController {
   const [listeningMode, setListeningMode] = useState<ListeningMode>('off');
@@ -145,25 +145,19 @@ export function useVoiceRecognition(): VoiceRecognitionController {
       const tick = (now: number) => {
         if (cancelled) return;
         const t = (now - t0) * 0.001;
-        // Realistic speech-depth cadence: soft breathing pauses punctuated by deeper vocal swells
-        const syllableBurst = Math.pow(0.5 + 0.5 * Math.sin(t * 2.4 + Math.sin(t * 0.9)), 1.6);
-        const speechGate = 0.2 + 0.8 * syllableBurst;
-        const lowTarget =
-          (0.28 + 0.42 * Math.sin(t * 4.4 + 0.3) * 0.5 + 0.32 * syllableBurst) * speechGate * scale;
-        const midTarget =
-          (0.32 + 0.36 * Math.sin(t * 6.8 + 1.4) * 0.5 + 0.34 * syllableBurst) * speechGate * scale;
-        const highTarget =
-          (0.2 + 0.28 * Math.sin(t * 10.2 + 2.2) * 0.5 + 0.24 * syllableBurst) * speechGate * scale;
-        const levelTarget = Math.min(
-          1,
-          Math.max(0.12, (lowTarget * 1.15 + midTarget * 1.2 + highTarget * 0.8) / 2.6),
-        );
+        // Calm, silky speech-depth cadence for smooth Avengers voice elements
+        const swell = 0.5 + 0.5 * Math.sin(t * 0.72 + Math.sin(t * 0.3) * 0.8);
+        const breath = (0.24 + 0.5 * Math.pow(swell, 1.35)) * scale;
+        const lowTarget = breath * (0.8 + 0.2 * Math.sin(t * 1.1 + 0.3));
+        const midTarget = breath * (0.84 + 0.16 * Math.sin(t * 1.45 + 1.2));
+        const highTarget = breath * (0.72 + 0.28 * Math.sin(t * 1.85 + 2.1));
+        const levelTarget = Math.min(1, Math.max(0.14, breath));
 
         const b = audioBandsRef.current;
-        b.low += (Math.max(0.08, lowTarget) - b.low) * 0.18;
-        b.mid += (Math.max(0.1, midTarget) - b.mid) * 0.18;
-        b.high += (Math.max(0.06, highTarget) - b.high) * 0.2;
-        b.level += (levelTarget - b.level) * 0.18;
+        b.low += (Math.max(0.08, lowTarget) - b.low) * 0.06;
+        b.mid += (Math.max(0.1, midTarget) - b.mid) * 0.06;
+        b.high += (Math.max(0.06, highTarget) - b.high) * 0.06;
+        b.level += (levelTarget - b.level) * 0.06;
 
         rafId = requestAnimationFrame(tick);
       };

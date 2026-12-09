@@ -103,13 +103,13 @@ export const FocusLightbox: React.FC<FocusLightboxProps> = ({
           <header className="w-full max-w-[1200px] mx-auto flex items-center justify-between gap-4">
             <div className="min-w-0">
               <p
-                className={`font-display text-[15px] sm:text-[16px] font-medium tracking-[0.015em] ${
-                  isLight ? 'text-[#261910]' : 'text-[#f3efe6]'
+                className={`font-display text-[17px] sm:text-[18px] font-medium tracking-[0.02em] ${
+                  isLight ? 'text-[#18122b]' : 'text-[#f1f5f9]'
                 }`}
               >
                 <span
                   className={`font-sans tabular-nums mr-2 text-[13px] ${
-                    isLight ? 'text-[#785e47]' : 'text-[#877f73]'
+                    isLight ? 'text-[#6c6088]' : 'text-[#7b8496]'
                   }`}
                 >
                   {variation.index} / {String(totalCount).padStart(2, '0')}
@@ -118,10 +118,10 @@ export const FocusLightbox: React.FC<FocusLightboxProps> = ({
               </p>
               <p
                 className={`text-[13px] mt-0.5 ${
-                  isLight ? 'text-[#5c4734]' : 'text-[#90887b]'
+                  isLight ? 'text-[#51466d]' : 'text-[#8993a4]'
                 }`}
               >
-                {variation.houseOrOrigin}{' '}
+                {variation.heroGroupLabel}{' '}
                 <span aria-hidden="true" className="mx-1 opacity-50">
                   ·
                 </span>{' '}

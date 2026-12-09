@@ -75,14 +75,19 @@ export const GalleryTile: React.FC<GalleryTileProps> = ({
       </div>
 
       {/* Clean unboxed editorial caption bar */}
-      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 sm:px-6 border-t border-white/[0.06] bg-[#0c0c0f]">
+      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 sm:px-6 border-t border-white/[0.06] bg-[#0b0d12]">
         <div className="min-w-0">
-          <h2 className="font-display text-[15px] font-medium tracking-[0.015em] text-[#f3efe6] leading-snug">
-            <span className="font-sans text-[#7a746a] tabular-nums mr-1.5">{variation.index}.</span>
+          <h2 className="font-display text-[17px] font-medium tracking-[0.02em] text-[#f1f5f9] leading-snug">
+            <span className="font-sans text-[13.5px] text-[#6d7687] tabular-nums mr-2">
+              {variation.index}.
+            </span>
             {variation.name}
           </h2>
-          <p className="text-[13px] text-[#8b8479] leading-snug mt-0.5">
-            {variation.houseOrOrigin} <span aria-hidden="true" className="mx-1 text-[#4a463f]">·</span>{' '}
+          <p className="text-[13px] text-[#848e9f] leading-snug mt-0.5">
+            {variation.heroGroupLabel}{' '}
+            <span aria-hidden="true" className="mx-1 text-[#434b59]">
+              ·
+            </span>{' '}
             {variation.componentStyleLabel}
           </p>
         </div>
